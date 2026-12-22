@@ -23,5 +23,14 @@ def cadastrar():
         else:
             with open(db_file, 'a') as database:
                 database.write(f'{name};{age}\n')
-                print(f'{name} cadastrado')
+                print(f'cadastrando {name}...')
             break
+
+def menu():
+    print('='*30)
+    print('MENU PRINCIPAL')
+    print('='*30)
+    print('1 - Ver pessoas cadastradas')
+    print('2 - Cadastrar nova pessoa')
+    print('3 - Sair do sistema')
+    print('='*30)
