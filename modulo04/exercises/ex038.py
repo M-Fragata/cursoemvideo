@@ -5,10 +5,10 @@ class Carrinho:
         self.carrinho = []
 
     def __str__(self):
-        produtos_carrinho = f'{len(self.carrinho)} produto(s) encontrado(s)!\nValor total no carrinho de R${self.total:.2f}.\n'
+        produtos_carrinho = f'---------------------------\n{len(self.carrinho)} produto(s) encontrado(s)!\n---------------------------\n'
         for p in self.carrinho:
             produtos_carrinho += f'{p}\n'
-
+        produtos_carrinho += f'---------------------------\nValor total R${self.total:.2f}'
         return produtos_carrinho.strip()
 
     @property
@@ -18,9 +18,11 @@ class Carrinho:
             tot += p.preco
         return tot
 
-    def __add__(self, produto):
-        if isinstance(produto, Produto):
-            self.carrinho.append(produto) 
+    def __add__(self, produto_ou_carrinho):
+        if isinstance(produto_ou_carrinho, Produto):
+            self.carrinho.append(produto_ou_carrinho)
+        elif isinstance(produto_ou_carrinho, Carrinho):
+            self.carrinho.extend(produto_ou_carrinho.carrinho)
         return self
 
 class Produto:
@@ -39,7 +41,15 @@ def main():
     c1 = Carrinho()
     for p in (p1, p2, p3):
         c1 + p
+
+    p4 = Produto('Monitor', 750)
+    p5 = Produto('Placa de Vídeo', 2550)
+    p6 = Produto('Roteador', 199.90)
+    c2 = Carrinho()
+    for p in (p4, p5, p6):
+        c2 + p
     
-    print(c1)
+    c3 = c1 + c2
+    print(c3)
 
 main()
