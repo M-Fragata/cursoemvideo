@@ -4,6 +4,7 @@ from rich import print
 from rich.panel import Panel
 from rich.table import Table
 from rich.traceback import install
+
 install()
 
 print("Olá, [red]mundo[/]! :earth_americas:")
