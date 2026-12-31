@@ -1,7 +1,6 @@
 # Simule o sistema de batalha entre personagens de um RPG. 22:16
 
 from time import sleep
-from rich import inspect
 from random import randint
 from abc import ABC, abstractmethod
 
@@ -115,18 +114,3 @@ class Mago(Personagem):
         'Base_health': [3, 5]
     }
 
-def main():
-
-    p1 = Guerreiro("Guereiro Bon", 1250)
-    p2 = Mago("Merlyn", 650)
-
-    while True:
-        if not p2.atacar(p1, 2500):
-            break
-        sleep(1)
-        if not p1.atacar(p2, 1250):
-            break
-        sleep(1)
-        
-    
-main()

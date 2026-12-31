@@ -70,17 +70,21 @@ class Senha(Validador):
 #Pelo menos 8 caracteres
 #Pelo menos uma maiúscula
 #Pelo menos um símbolo
+#Pelo menos um digito
     def validar(self, senha):
         symbol = '!@#$%¨&*()-_=+^~.,;:?\/|'
         letras = 'abcdefghijklmnopqrstuvwxyz'
+        numeros = '0123456789'
 
         message = f'Senha válida!'
         if len(senha) < 8:
             message = 'Senha inválida! Possui menos do que 8 caracteres.'
         elif not any(s in symbol for s in senha):
             message = 'Senha inválida! Deve possuir ao menos um símbolo.'
-        elif any(letras.isupper() for l in senha):
+        elif not any(letras.isupper() for letras in senha):
             message = 'Senha inválida! Deve possuir ao menos uma letra maiúscula.'
+        elif not any(n in numeros for n in senha):
+            message = 'Senha inválida! Deve possuir ao menos um número.'
         
         print(message)
 
@@ -92,7 +96,7 @@ def main():
 
     validar_dado(Usuario(), "matheus")
     validar_dado(Email(),'matheus@cursoemvideo.com.br')
-    validar_dado(Senha(),'marcos123!')
+    validar_dado(Senha(),'Marcosssss14!')
 
 main()
 
